@@ -1,9 +1,12 @@
-   FROM node:24-bookworm-slim
+FROM node:24-bookworm-slim
 
-   RUN apt-get update \
-     && apt-get install -y --no-install-recommends bash ca-certificates git ripgrep \
-     && rm -rf /var/lib/apt/lists/*
-   RUN npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends bash ca-certificates git ripgrep \
+  && rm -rf /var/lib/apt/lists/*
 
-   WORKDIR /workspace
-   ENTRYPOINT ["pi"]
+ARG PI_CACHE_BUST
+RUN echo "$PI_CACHE_BUST" >/dev/null \
+  && npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+
+WORKDIR /workspace
+ENTRYPOINT ["pi"]
