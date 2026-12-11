@@ -4,9 +4,8 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends bash ca-certificates git ripgrep \
   && rm -rf /var/lib/apt/lists/*
 
-ARG PI_CACHE_BUST
-RUN echo "$PI_CACHE_BUST" >/dev/null \
-  && npm install -g --ignore-scripts @earendil-works/pi-coding-agent
+ARG PI_VERSION=latest
+RUN npm install -g --ignore-scripts "@earendil-works/pi-coding-agent@${PI_VERSION}"
 
 WORKDIR /workspace
 ENTRYPOINT ["pi"]
